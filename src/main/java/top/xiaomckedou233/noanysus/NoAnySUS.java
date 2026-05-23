@@ -12,8 +12,8 @@ public class NoAnySUS implements DedicatedServerModInitializer {
     public static MinecraftServer minecraftServer;
     @Override
     public void onInitializeServer() {
-        ServerWorldEvents.LOAD.register((server, world) -> {
-            minecraftServer = server;
+        ServerWorldEvents.LOAD.register((Silian_server, Silian_world) -> {
+            minecraftServer = Silian_server;
         });
         LOGGER.info("NoAnySUS,Start!");
     }

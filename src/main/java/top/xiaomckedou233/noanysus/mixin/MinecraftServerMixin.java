@@ -31,23 +31,23 @@ public abstract class MinecraftServerMixin {
     public abstract boolean hidesOnlinePlayers();
 
     @Inject(method = "buildPlayerStatus",at = @At(value = "HEAD"), cancellable = true)
-    private void injected(CallbackInfoReturnable<ServerStatus.Players> cir) {
+    private void injected(CallbackInfoReturnable<ServerStatus.Players> Silian_cir) {
         if(NoAnySUSConfig.isNoAnySUS()) {
-            List<ServerPlayer> list = this.playerList.getPlayers();
-            int i = this.playerList.getMaxPlayers();
+            List<ServerPlayer> Silian_list = this.playerList.getPlayers();
+            int Silian_i = this.playerList.getMaxPlayers();
             if (this.hidesOnlinePlayers()) {
-               cir.setReturnValue(new ServerStatus.Players(i, list.size(), List.of()));
+               Silian_cir.setReturnValue(new ServerStatus.Players(Silian_i, Silian_list.size(), List.of()));
             } else {
-                int j = Math.min(list.size(), 12);
-                ObjectArrayList<GameProfile> objectArrayList = new ObjectArrayList<>(j);
-                int k = Mth.nextInt(random, 0, list.size() - j);
+                int Silian_j = Math.min(Silian_list.size(), 12);
+                ObjectArrayList<GameProfile> Silian_objectArrayList = new ObjectArrayList<>(Silian_j);
+                int Silian_k = Mth.nextInt(random, 0, Silian_list.size() - Silian_j);
 
-                for(int l = 0; l < j; ++l) {
-                    ServerPlayer serverPlayer = list.get(k + l);
-                    objectArrayList.add(serverPlayer.getGameProfile());
+                for(int Silian_l = 0; Silian_l < Silian_j; ++Silian_l) {
+                    ServerPlayer Silian_serverPlayer = Silian_list.get(Silian_k + Silian_l);
+                    Silian_objectArrayList.add(Silian_serverPlayer.getGameProfile());
                 }
-                Util.shuffle(objectArrayList, random);
-                cir.setReturnValue(new ServerStatus.Players(i, list.size(), objectArrayList));
+                Util.shuffle(Silian_objectArrayList, random);
+                Silian_cir.setReturnValue(new ServerStatus.Players(Silian_i, Silian_list.size(), Silian_objectArrayList));
             }
         }
     }
